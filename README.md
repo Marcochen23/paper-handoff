@@ -1,10 +1,12 @@
 # Paper Handoff · 科研论文交接与上手
 
-`paper-handoff` 是一个面向科研论文、学位论文和期刊返修的 Codex Skill。它把作者决定、权威稿件、证据、待确认事项和下一步写进项目交接页，让新对话可以从正确的版本接着做。支持 Word、LaTeX 和 Markdown 论文项目。
+`paper-handoff` 是一个面向科研论文、学位论文和期刊返修的 AI Agent 技能。它把作者决定、权威稿件、证据、待确认事项和下一步写进项目交接页，让新对话可以从正确的版本接着做。支持 Word、LaTeX 和 Markdown 论文项目。
 
 ## 安装
 
-运行下面与你的系统对应的命令。安装后，在 Codex 的论文项目对话里输入 `$paper-handoff`。
+### Codex
+
+运行下面与你的系统对应的命令。安装后，在论文项目对话中输入 `$paper-handoff`。
 
 **Windows PowerShell**
 
@@ -20,9 +22,15 @@ git clone https://github.com/Marcochen23/paper-handoff.git ~/.codex/skills/paper
 
 如果已经手动安装过同名技能，可下载整个仓库，将其中的技能文件更新到原来的 `paper-handoff` 目录。保留 `agents/`、`assets/`、`references/` 与 `SKILL.md` 的相对位置。
 
+### 其他 Agent 客户端
+
+如果你的客户端支持 `SKILL.md` 技能，请按客户端的说明导入整个仓库目录，并用该客户端支持的方式调用 `paper-handoff`。
+
 ## 怎么用
 
-| 场景 | 可以直接发给 Codex |
+下面是可以发给你的 Agent 的示例。`$paper-handoff` 是 Codex 的调用写法，其他客户端请使用对应的调用方式。
+
+| 场景 | 示例提示词 |
 | --- | --- |
 | 旧对话准备收尾 | 用 `$paper-handoff` 保存这篇论文的进度并交接，给我一段可以直接贴到新对话的开场白。 |
 | 新对话接手 | 用 `$paper-handoff` 接手这篇论文。先读项目规则和交接页，核对当前主稿与作者的新改动，再告诉我下一步。 |
@@ -36,6 +44,6 @@ git clone https://github.com/Marcochen23/paper-handoff.git ~/.codex/skills/paper
 ## 仓库文件
 
 - [`SKILL.md`](SKILL.md) — 技能入口与执行流程。
-- [`agents/openai.yaml`](agents/openai.yaml) — Codex 技能显示信息及默认提示词。
+- [`agents/openai.yaml`](agents/openai.yaml) — Codex 专用的显示信息和默认提示词配置。
 - [`assets/paper-handoff.template.md`](assets/paper-handoff.template.md) — 交接记录、项目启动必读提示和开场白模板。
 - [`references/folder-tidy.md`](references/folder-tidy.md) — 目录整理与引用核对规范。
