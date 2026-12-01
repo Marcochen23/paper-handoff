@@ -1,0 +1,6 @@
+interface:
+  display_name: "科研论文交接与上手"
+  short_description: "科研论文双向交接：旧对话无损存档、新对话只读核验快速上手、建立文档导航与规则钩子（按需整理目录）"
+  default_prompt: "使用 $paper-handoff 处理当前论文项目：若在已有进展的旧对话中则先抢救未落盘决定并更新交接页与开场白；若在新对话中则按序只读核验交接页与主稿外部改动并输出接手简报；未经确认不移动业务文件。"
+policy:
+  allow_implicit_invocation: true
