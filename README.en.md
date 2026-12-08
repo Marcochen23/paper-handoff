@@ -2,14 +2,14 @@
 
 # Paper Handoff
 
-`paper-handoff` is a cross-agent Agent Skill for bidirectional handoff and fast onboarding on academic manuscripts, theses, and journal revisions (R&R) across **LaTeX, Word (`.docx`), and Markdown** projects (supporting both English and Chinese papers). It keeps canonical drafts, author decisions, locked numbers, review-response sync, and clear next actions structured on disk so every fresh AI session picks up cleanly without losing context or editing the wrong file.
+`paper-handoff` is a cross-client agent skill for academic manuscripts, theses, and journal revisions. It helps a fresh chat recover the author's research intent and decisions, verify the working draft, and continue the agreed next action in Word, LaTeX, or Markdown projects.
 
-## Why Not Just Ask AI to Summarize?
+## How 2.0 preserves research context
 
-- **Zero-prompt onboarding once initialized**: Writes a lightweight startup hook into `AGENTS.md` / `CLAUDE.md` so fresh chats automatically read the handoff sheet first—even when you just say "revise paragraph 2 of the Discussion."
-- **Guards against out-of-band edits**: Before editing, inbound sessions compare manuscript/script timestamps (`mtime` / `git status`) against the handoff timestamp, and inspect `.docx` Track Changes/Comments and multi-file `.tex` `\input`/`\include` trees.
-- **Protects canonical drafts and generated outputs**: Never trusts `final` in filenames or modification times alone; explicitly separates `editable source`, `read-only proof/annotated copy`, `script-generated [do not hand-edit]` outputs, and `authoritative data/bib`.
-- **Prevents spec drift & handoff bloat**: Locks core sample sizes, effect estimates, terminology, and chat-finalized sentences; tracks 4-way R&R sync (`Comment ID ↔ Manuscript ↔ Figures/SI ↔ Response Letter`); and overwrites state in place (capped at ~180 lines per paper) instead of appending chronological logs.
+- **Master Context** holds the author-confirmed research question, competing explanations, hypotheses, and scope. Explicitly approved changes carry a version and a rationale.
+- **Decision history** retains current, rejected, and superseded options. Handoffs link to the entries relevant to the next task.
+- **The handoff page** records the editable draft, evidence locations, readiness for the next action, and who checked it. Revision tracking still links review comments to the manuscript, figures, and response letter.
+- **Onboarding** starts with project entry points and the protected research intent, then opens the material needed for the task. You can also save an individual decision or ask for a goal drift check.
 
 ## Installation
 
@@ -49,22 +49,27 @@ Clone into `~/.agents/skills/paper-handoff` or your client's skills folder. If u
 
 ## Usage
 
-Send prompts like these to your agent (optionally prefix with `$paper-handoff` in Codex or `/paper-handoff` in Claude Code; once the startup hook is in `AGENTS.md` / `CLAUDE.md`, plain natural language works in new chats):
+Send these natural-language prompts to your agent. Clients that load project rules can follow the startup links when configured.
 
 | Scenario | Example Prompt |
 | --- | --- |
 | Wrap up a long chat (Outbound) | Save this manuscript's progress and prepare a handoff. Capture the wording and decisions we just agreed on in chat, and give me a copyable opening prompt for a fresh session. |
 | Start a fresh chat (Inbound) | Onboard to this paper project. Read the rules file and handoff doc, check for any external edits to the manuscript, and give me an alignment brief before making changes. |
 | Initialize an existing paper (Bootstrap) | Set up `AGENTS.md` startup hooks and a paper handoff navigation page for this manuscript, distinguishing editable sources, generated tables, data, response letters, and open questions. |
+| Save a decision | Record the analysis choice and rationale I just confirmed, and update the affected progress. |
+| Check for goal drift | Compare this Discussion claim with Master Context and the cited evidence. Tell me what needs author review. |
 | Tidy messy paper folders (Opt-in) | Tidy this paper's folders: propose a move plan for my approval first, then move confirmed files, fix broken references, and update the handoff doc. |
 
-By default, the skill reuses your project's existing rule files, progress notes, and folder layout (creating `docs/paper-handoff.md` only when no handoff target exists). It maintains file locations through navigation maps rather than moving files unprompted. When no shared writable directory exists, it packages full context and required attachments into one copyable message.
+Existing projects migrate on the next requested save or setup, using their current rules and handoff pages. A read-only onboarding session can use the existing 1.x files. Without a shared writable directory, the skill gives you a copyable message with the research definition, current task, and attachments to provide.
 
 ## Repository Files
 
-- [`SKILL.md`](SKILL.md) — Core skill entrypoint and bidirectional workflows (Inbound, Outbound, Bootstrap, Cold-Read Check).
+- [`SKILL.md`](SKILL.md) — Skill entry point, task-based reading order, and handoff workflows.
 - [`agents/openai.yaml`](agents/openai.yaml) — Codex display metadata and default prompt configuration.
 - [`assets/paper-handoff.template.md`](assets/paper-handoff.template.md) — `AGENTS.md`/`CLAUDE.md` startup hook snippet, paper handoff skeleton, and opening prompt templates.
+- [Master Context template](assets/master-context.template.md) and [decision history template](assets/decisions.template.md).
+- [Governance and migration](references/context-governance.md) and [goal drift check](references/goal-drift-check.md).
+- [Acceptance tests](tests/acceptance.md) — legacy migration, fresh-session onboarding, and 20-round handoff checks.
 - [`references/folder-tidy.md`](references/folder-tidy.md) — On-demand rules for safe folder reorganization, keep-in-place red lines, and bidirectional link repair.
 - [`README.md`](README.md) — 简体中文说明文档。
 - [`LICENSE`](LICENSE) — MIT License.
